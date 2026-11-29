@@ -35,27 +35,45 @@ La plantilla de 5.ª edición usa material del SRD 5.2.1, con licencia CC-BY-4.0
 
 ## Desarrollo
 
+Monorepo con [pnpm workspaces](https://pnpm.io/workspaces):
+
 ```bash
-npm install
-npm run dev        # servidor local
-npm test           # tests de lógica (Vitest)
-npm run lint
-npm run build      # build de producción + service worker
-npm run preview    # sirve el build (para probar la PWA)
+pnpm install       # una sola vez, en la raíz
+pnpm dev           # PWA en local (apps/web)
+pnpm test          # tests de todo el workspace (Vitest)
+pnpm lint
+pnpm build         # build de producción de la PWA + service worker
+pnpm --filter @baulix/web preview   # sirve el build (para probar la PWA)
 ```
 
-Para probar en el móvil en la misma red: `npm run dev -- --host`.
+Para probar en el móvil en la misma red: `pnpm --filter @baulix/web dev --host`.
 
 ## Arquitectura
 
 ```
+apps/
+  web/            # la PWA (Vite + React): lo que se publica en GitHub Pages
+  mobile/         # la app nativa (Expo), en construcción
+packages/
+  core/           # @baulix/core: lógica, textos y temas compartidos. Sin React ni DOM
+    dice.ts         # motor de dados
+    i18n/           # idiomas y textos comunes
+    theme/          # paletas de los temas como datos
+    tools/<id>/     # lógica y textos de cada herramienta
+```
+
+`@baulix/core` se consume como código TypeScript, sin paso de build: Vite y Metro lo compilan al importarlo. Todo lo que tenga que funcionar igual en web y móvil va ahí, con sus tests.
+
+Dentro de `apps/web`:
+
+```
 src/
   app/          # shell de la app: rutas, portada, i18n, aviso de actualización
-  core/         # lo compartido: tipos de juego, store de puntos, utilidades, estilos
-    game.ts       # contrato GameManifest + defineGame()
+  core/         # lo compartido por los juegos de la web: contrato, store de puntos, UI, estilos
+    game.ts       # contrato GameManifest + defineGame() / defineTool()
     scores/       # store de puntos (zustand + persist)
     ui/           # componentes compartidos por los juegos (DPad con auto-repetición)
-    i18n/  lib/  styles/
+    i18n/  lib/  styles/  theme/
   games/
     index.ts      # registro del baúl
     <id>/         # un módulo por juego
@@ -64,13 +82,14 @@ src/
       logic.ts      # lógica pura + logic.test.ts
       scores.ts     # puntos del juego sobre el store compartido
       components/  locales/  *.module.css
+  tools/          # herramientas, con el mismo contrato (defineTool)
 ```
 
 **Reglas de dependencias** (las comprueba ESLint):
 
-- `app` puede usar `core` y `games`.
-- Un juego solo puede importar de `@core`: nunca de otro juego ni de `@app`, ni salir de su carpeta con rutas relativas.
-- `core` no depende de nadie.
+- `app` puede usar `core`, `games` y `tools`.
+- Un juego o una herramienta solo puede importar de `@core` (y de `@baulix/core`): nunca de otro módulo ni de `@app`, ni salir de su carpeta con rutas relativas.
+- `core` no depende de nadie. `@baulix/core` tampoco, y además no puede usar React ni el DOM.
 
 ### Sistema de puntos
 
@@ -109,4 +128,4 @@ Para añadir un idioma: añádelo a `src/core/i18n/languages.ts` y crea sus JSON
 
 El workflow `.github/workflows/deploy.yml` publica en GitHub Pages en cada push a `main`: https://charliecobo.github.io/baulix/ (la ruta sale del nombre del repo). Hay que activarlo una vez en **Settings → Pages → Source: GitHub Actions**.
 
-La app usa `HashRouter`, así que no hace falta configurar redirecciones en Pages. Los iconos de la PWA se generan desde `public/logo.svg` con `npm run generate-pwa-assets`.
+La app usa `HashRouter`, así que no hace falta configurar redirecciones en Pages. Los iconos de la PWA se generan desde `public/logo.svg` con `pnpm --filter @baulix/web generate-pwa-assets`.

@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Expo recomienda la instalación "hoisted" en monorepos: algunas librerías
+# nativas de React Native no funcionan con node_modules aislados.
+nodeLinker: hoisted

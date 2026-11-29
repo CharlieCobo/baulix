@@ -24,6 +24,13 @@ Utilidades para jugar con amigos, en su propia pestaña del listado. Usan el mis
 | Herramienta | Descripción |
 | --- | --- |
 | **El Elegido** | Cada uno pone un dedo en la pantalla y, tras unos segundos sin moverse, el azar decide. Modos: **Uno** (un elegido), **Varios** (2–4 elegidos) y **Equipos** (2–4 equipos equilibrados). Multitáctil con Pointer Events, cuenta atrás con anillo, vibración y sorteo justo (Fisher-Yates). |
+| **Hojas de personaje** | Varios personajes guardados en el navegador. Plantilla de **5.ª edición (SRD 5.2.1)**: características con su modificador, salvaciones y 18 habilidades con competencia o pericia, iniciativa, bonificador de competencia y percepción pasiva calculados, barras de puntos de golpe, dados de golpe, salvaciones contra muerte y espacios de conjuro. Plantilla **Libre** para cualquier juego: secciones y campos propios (texto, texto largo, número, barra, casilla). Modo de edición para renombrar, reordenar, añadir y quitar. Exporta e importa en JSON. |
+
+### Licencia del contenido de 5.ª edición
+
+La plantilla de 5.ª edición usa material del SRD 5.2.1, con licencia CC-BY-4.0. La app no usa marcas de Wizards of the Coast. La atribución que pide la licencia se muestra al crear una hoja con esa plantilla y al pie de cada hoja:
+
+> This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 
 ## Desarrollo
 

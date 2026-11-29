@@ -157,5 +157,16 @@
       "gp": "Peças de ouro",
       "pp": "Peças de platina"
     }
+  },
+  "roll": {
+    "title": "Rolagem de {{label}}",
+    "tap": "Rolar {{label}} ({{bonus}})",
+    "close": "Fechar",
+    "again": "Repetir",
+    "normal": "Normal",
+    "advantage": "Vantagem",
+    "disadvantage": "Desvantagem",
+    "success": "Crítico!",
+    "failure": "Falha crítica"
   }
 }

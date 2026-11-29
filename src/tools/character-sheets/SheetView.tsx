@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
+import { d20Check, type Advantage, type RollResult } from '@core/lib/dice'
 import { vibrate } from '@core/lib/haptics'
 import {
   MANUAL_KINDS,
@@ -43,6 +44,14 @@ export function SheetView({ sheet, onBack }: { sheet: Sheet; onBack: () => void 
   const remove = useSheetsStore((s) => s.remove)
   const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
+  const [check, setCheck] = useState<Check | null>(null)
+
+  /** Tira 1d20 + bonificador y muestra el resultado abajo. */
+  const rollCheck = (label: string, bonus: number, mode: Advantage = 'normal') => {
+    const result = d20Check(bonus, mode)
+    setCheck({ label, bonus, mode, result, n: (check?.n ?? 0) + 1 })
+    vibrate(result.critical === 'success' ? [40, 50, 40, 50, 160] : result.critical === 'failure' ? [120] : 20)
+  }
 
   const save = (next: Sheet) => replace(next)
   const setField = (section: Section, field: Field, patch: Partial<Field>) => save(updateField(sheet, section.id, field.id, patch))
@@ -141,7 +150,7 @@ export function SheetView({ sheet, onBack }: { sheet: Sheet; onBack: () => void 
                   )}
                 </div>
               ) : (
-                <FieldView key={field.id} sheet={sheet} field={field} onChange={(patch) => setField(section, field, patch)} />
+                <FieldView key={field.id} sheet={sheet} field={field} onChange={(patch) => setField(section, field, patch)} onRoll={rollCheck} />
               ),
             )}
             {section.fields.length === 0 && <p className={styles.muted}>{t('sheet.emptySection')}</p>}
@@ -157,6 +166,8 @@ export function SheetView({ sheet, onBack }: { sheet: Sheet; onBack: () => void 
         </button>
       )}
 
+      {check && <RollToast check={check} onRoll={rollCheck} onClose={() => setCheck(null)} />}
+
       {sheet.template === '5e' && (
         <details className={styles.license}>
           <summary>{t('sheet.license')}</summary>
@@ -167,7 +178,69 @@ export function SheetView({ sheet, onBack }: { sheet: Sheet; onBack: () => void 
   )
 }
 
-function FieldView({ sheet, field, onChange }: { sheet: Sheet; field: Field; onChange: (patch: Partial<Field>) => void }) {
+interface Check {
+  label: string
+  bonus: number
+  mode: Advantage
+  result: RollResult
+  /** Contador para reanimar el resultado en cada tirada */
+  n: number
+}
+
+type OnRoll = (label: string, bonus: number, mode?: Advantage) => void
+
+/** Bonificador que se puede tocar para tirar 1d20 + bonificador. */
+function RollButton({ label, bonus, onRoll, className, text }: { label: string; bonus: number; onRoll: OnRoll; className?: string; text?: string }) {
+  const { t } = useTranslation('character-sheets')
+  return (
+    <button className={`${styles.rollBtn} ${className ?? ''}`} aria-label={t('roll.tap', { label, bonus: formatBonus(bonus) })} onClick={() => onRoll(label, bonus)}>
+      {text ?? formatBonus(bonus)}
+      <span className={styles.die} aria-hidden="true">
+        🎲
+      </span>
+    </button>
+  )
+}
+
+function RollToast({ check, onRoll, onClose }: { check: Check; onRoll: OnRoll; onClose: () => void }) {
+  const { t } = useTranslation('character-sheets')
+  const { result } = check
+  const term = result.terms[0]
+  return (
+    <div className={`${styles.toast} ${result.critical ? styles[`toast_${result.critical}`] : ''}`} role="status" aria-live="polite">
+      <div className={styles.toastHead}>
+        <span>{t('roll.title', { label: check.label })}</span>
+        <button className={styles.toastClose} aria-label={t('roll.close')} onClick={onClose}>
+          ✕
+        </button>
+      </div>
+      <div className={styles.toastBody}>
+        <strong key={check.n} className={styles.toastTotal}>
+          {result.total}
+        </strong>
+        <span className={styles.toastDetail}>
+          🎲{' '}
+          {term?.rolls.map((v, i) => (
+            <span key={i} className={term.kept[i] ? '' : styles.dropped}>
+              {v}{' '}
+            </span>
+          ))}
+          {formatBonus(check.bonus)}
+          {result.critical && <em> · {t(`roll.${result.critical}`)}</em>}
+        </span>
+      </div>
+      <div className={styles.toastModes}>
+        {(['normal', 'advantage', 'disadvantage'] as const).map((m) => (
+          <button key={m} aria-pressed={check.mode === m} onClick={() => onRoll(check.label, check.bonus, m)}>
+            {m === check.mode ? `↻ ${t(`roll.${m}`)}` : t(`roll.${m}`)}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function FieldView({ sheet, field, onChange, onRoll }: { sheet: Sheet; field: Field; onChange: (patch: Partial<Field>) => void; onRoll: OnRoll }) {
   const { t } = useTranslation('character-sheets')
 
   switch (field.kind) {
@@ -230,13 +303,11 @@ function FieldView({ sheet, field, onChange }: { sheet: Sheet; field: Field; onC
     }
     case 'ability':
       return (
-        <label className={styles.ability}>
+        <div className={styles.ability}>
           <span className={styles.abbr}>{t(`t5e.abbr.${field.ability}`)}</span>
           <NumInput className={styles.abilityInput} value={field.value} aria-label={field.label} onCommit={(value) => onChange({ value })} />
-          <span className={styles.mod} aria-label={t('sheet.modifier')}>
-            {formatBonus(modOf(sheet, field.ability))}
-          </span>
-        </label>
+          <RollButton className={styles.mod} label={field.label} bonus={modOf(sheet, field.ability)} onRoll={onRoll} />
+        </div>
       )
     case 'save':
     case 'skill':
@@ -253,7 +324,7 @@ function FieldView({ sheet, field, onChange }: { sheet: Sheet; field: Field; onC
             {field.label}
             {field.kind === 'skill' && <small> ({t(`t5e.abbr.${field.ability}`)})</small>}
           </span>
-          <strong className={styles.profBonus}>{formatBonus(bonusOf(sheet, field.ability, field.proficiency))}</strong>
+          <RollButton className={styles.profBonus} label={field.label} bonus={bonusOf(sheet, field.ability, field.proficiency)} onRoll={onRoll} />
         </div>
       )
     case 'derived': {
@@ -261,7 +332,11 @@ function FieldView({ sheet, field, onChange }: { sheet: Sheet; field: Field; onC
       return (
         <div className={`${styles.field} ${styles.derived}`}>
           <span className={styles.fieldLabel}>{field.label}</span>
-          <strong>{field.formula === 'passivePerception' ? value : formatBonus(value)}</strong>
+          {field.formula === 'initiative' ? (
+            <RollButton className={styles.derivedRoll} label={field.label} bonus={value} onRoll={onRoll} />
+          ) : (
+            <strong>{field.formula === 'passivePerception' ? value : formatBonus(value)}</strong>
+          )}
         </div>
       )
     }

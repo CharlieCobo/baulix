@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Dice",
+    "description": "Roll dice with any number of sides, several at once, with modifiers, advantage or disadvantage. Save your favorite rolls.",
+    "tags": [
+      "RPG",
+      "Tabletop"
+    ]
+  },
+  "formula": {
+    "label": "Formula",
+    "placeholder": "E.g. 2d6+3 or 4d6kh3",
+    "invalid": "Invalid formula. Try 2d6+3, d20 or 4d6kh3.",
+    "clear": "Clear",
+    "help": "kh3: keep the 3 highest · kl1: keep the lowest"
+  },
+  "dice": {
+    "label": "Add a die",
+    "add": "Add d{{n}}",
+    "custom": "Sides",
+    "customAdd": "Add a die with custom sides"
+  },
+  "modifier": {
+    "label": "Modifier",
+    "less": "Subtract 1",
+    "more": "Add 1"
+  },
+  "advantage": {
+    "label": "d20",
+    "normal": "Normal",
+    "advantage": "Advantage",
+    "disadvantage": "Disadvantage"
+  },
+  "roll": "Roll",
+  "rolling": "Rolling…",
+  "total": "Total",
+  "crit": {
+    "success": "Critical!",
+    "failure": "Fumble"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "save": "Save to favorites",
+    "remove": "Remove {{f}} from favorites",
+    "empty": "Save the rolls you use most here."
+  },
+  "history": {
+    "title": "History",
+    "clear": "Clear history",
+    "empty": "No rolls yet.",
+    "again": "Roll {{f}} again"
+  }
+}

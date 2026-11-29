@@ -482,3 +482,123 @@
     opacity: 0;
   }
 }
+
+/* Tiradas desde la hoja */
+.rollBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.die {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.profBonus.rollBtn {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--cell);
+}
+.derivedRoll {
+  font-size: 18px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--cell);
+}
+.toast {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  border: 2px solid #a35cf0;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 0.4);
+  animation: rise 0.2s ease-out;
+}
+.toast_success {
+  border-color: #f7b538;
+  box-shadow: 0 0 30px color-mix(in srgb, #f7b538 40%, transparent);
+}
+.toast_failure {
+  border-color: var(--x);
+}
+.toastHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.toastClose {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+.toastBody {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.toastTotal {
+  font-size: 40px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+.toastDetail {
+  color: var(--muted);
+  font-size: 14px;
+}
+.toastDetail em {
+  font-style: normal;
+  font-weight: 700;
+  color: #f7b538;
+}
+.toast_failure .toastDetail em {
+  color: var(--x);
+}
+.dropped {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+.toastModes {
+  display: flex;
+  gap: 6px;
+}
+.toastModes button {
+  flex: 1;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--cell);
+  padding: 8px 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toastModes button[aria-pressed='true'] {
+  background: color-mix(in srgb, #a35cf0 45%, var(--cell));
+}
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}

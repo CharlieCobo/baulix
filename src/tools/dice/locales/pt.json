@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Dados",
+    "description": "Role dados de qualquer número de faces, vários de uma vez, com modificador, vantagem ou desvantagem. Salve suas rolagens favoritas.",
+    "tags": [
+      "RPG",
+      "Mesa"
+    ]
+  },
+  "formula": {
+    "label": "Fórmula",
+    "placeholder": "Ex.: 2d6+3 ou 4d6kh3",
+    "invalid": "Fórmula inválida. Tente 2d6+3, d20 ou 4d6kh3.",
+    "clear": "Limpar",
+    "help": "kh3: fica com os 3 maiores · kl1: com o menor"
+  },
+  "dice": {
+    "label": "Adicionar dado",
+    "add": "Adicionar d{{n}}",
+    "custom": "Faces",
+    "customAdd": "Adicionar dado de faces personalizadas"
+  },
+  "modifier": {
+    "label": "Modificador",
+    "less": "Diminuir 1",
+    "more": "Somar 1"
+  },
+  "advantage": {
+    "label": "d20",
+    "normal": "Normal",
+    "advantage": "Vantagem",
+    "disadvantage": "Desvantagem"
+  },
+  "roll": "Rolar",
+  "rolling": "Rolando…",
+  "total": "Total",
+  "crit": {
+    "success": "Crítico!",
+    "failure": "Falha crítica"
+  },
+  "favorites": {
+    "title": "Favoritas",
+    "save": "Salvar nas favoritas",
+    "remove": "Remover {{f}} das favoritas",
+    "empty": "Salve aqui as rolagens que mais usa."
+  },
+  "history": {
+    "title": "Histórico",
+    "clear": "Limpar histórico",
+    "empty": "Você ainda não rolou.",
+    "again": "Rolar {{f}} de novo"
+  }
+}

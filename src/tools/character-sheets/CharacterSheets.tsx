@@ -12,6 +12,9 @@ export default function CharacterSheets() {
   const [params, setParams] = useSearchParams()
   const sheets = useSheetsStore((s) => s.sheets)
   const add = useSheetsStore((s) => s.add)
+  const remove = useSheetsStore((s) => s.remove)
+  /** Tarjeta que está pidiendo confirmación para borrarse. */
+  const [confirmId, setConfirmId] = useState<string | null>(null)
   const [creating, setCreating] = useState(false)
   const [name, setName] = useState('')
   const [template, setTemplate] = useState<TemplateId>('5e')
@@ -110,7 +113,7 @@ export default function CharacterSheets() {
       ) : (
         <ul className={styles.list}>
           {sheets.map((s) => (
-            <li key={s.id}>
+            <li key={s.id} className={styles.cardItem}>
               <button className={styles.card} onClick={() => openSheet(s.id)}>
                 <span className={styles.cardName}>{s.name}</span>
                 <span className={styles.cardMeta}>
@@ -119,6 +122,29 @@ export default function CharacterSheets() {
                   <span>{t('list.updated', { date: date(s.updatedAt) })}</span>
                 </span>
               </button>
+              {confirmId === s.id ? (
+                <span className={styles.confirm}>
+                  <button className={styles.ghost} onClick={() => setConfirmId(null)}>
+                    {t('create.cancel')}
+                  </button>
+                  <button
+                    className={`${styles.ghost} ${styles.danger}`}
+                    autoFocus
+                    onClick={() => {
+                      remove(s.id)
+                      setConfirmId(null)
+                    }}
+                  >
+                    {t('sheet.delete')}
+                  </button>
+                </span>
+              ) : (
+                <button className={styles.trash} aria-label={t('list.deleteNamed', { name: s.name })} title={t('sheet.delete')} onClick={() => setConfirmId(s.id)}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              )}
             </li>
           ))}
         </ul>

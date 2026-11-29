@@ -17,7 +17,8 @@
     "templates": {
       "5e": "5.ª edición",
       "blank": "Libre"
-    }
+    },
+    "deleteNamed": "Borrar {{name}}"
   },
   "create": {
     "title": "Nuevo personaje",

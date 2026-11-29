@@ -15,7 +15,7 @@
       "tools": "Herramientas"
     },
     "noResultsTools": "No hay ninguna herramienta que coincida con «{{query}}».",
-    "toolsSoon": "Próximamente: dados y hojas de personaje"
+    "toolsSoon": "Próximamente: dados"
   },
   "game": {
     "back": "Volver al baúl",

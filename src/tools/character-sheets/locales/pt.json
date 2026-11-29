@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Fichas de personagem",
+    "description": "Fichas para RPG: modelo de 5.ª edição com modificadores calculados, ou uma ficha livre com seus próprios campos e barras.",
+    "tags": [
+      "RPG",
+      "5.ª edição"
+    ]
+  },
+  "list": {
+    "empty": "Você ainda não tem personagens. Crie o primeiro ou importe um.",
+    "new": "Novo personagem",
+    "import": "Importar",
+    "importError": "Esse arquivo não é uma ficha válida.",
+    "imported": "Personagem importado",
+    "updated": "Editado {{date}}",
+    "templates": {
+      "5e": "5.ª edição",
+      "blank": "Livre"
+    },
+    "deleteNamed": "Apagar {{name}}"
+  },
+  "create": {
+    "title": "Novo personagem",
+    "name": "Nome",
+    "namePlaceholder": "Nome do personagem",
+    "template": "Modelo",
+    "t5e": "5.ª edição (SRD 5.2.1)",
+    "t5eHint": "Atributos, salvaguardas, perícias, combate, magias e equipamento, com modificadores e proficiência calculados.",
+    "blank": "Livre",
+    "blankHint": "Começa com uma barra de vida e notas, e você adiciona as seções e campos que quiser.",
+    "create": "Criar",
+    "cancel": "Cancelar",
+    "unnamed": "Sem nome"
+  },
+  "sheet": {
+    "back": "Personagens",
+    "edit": "Editar campos",
+    "done": "Pronto",
+    "export": "Exportar",
+    "delete": "Apagar",
+    "confirmDelete": "Apagar mesmo?",
+    "addField": "Adicionar campo",
+    "addSection": "Adicionar seção",
+    "newSection": "Nova seção",
+    "newField": "Novo campo",
+    "kind": "Tipo",
+    "kinds": {
+      "text": "Texto",
+      "longtext": "Texto longo",
+      "number": "Número",
+      "bar": "Barra",
+      "check": "Caixa de seleção"
+    },
+    "moveUp": "Subir",
+    "moveDown": "Descer",
+    "remove": "Remover",
+    "removeSection": "Remover seção",
+    "sectionTitle": "Título da seção",
+    "fieldLabel": "Nome do campo",
+    "max": "Máx.",
+    "less": "Diminuir",
+    "more": "Aumentar",
+    "prof": {
+      "0": "Sem proficiência",
+      "1": "Proficiente",
+      "2": "Especialização"
+    },
+    "profHint": "Toque no círculo: proficiente ou especialização",
+    "modifier": "Modificador",
+    "emptySection": "Seção vazia: adicione um campo.",
+    "license": "Licença do conteúdo de 5.ª edição"
+  },
+  "blank": {
+    "general": "Geral",
+    "health": "Vida",
+    "notes": "Notas"
+  },
+  "t5e": {
+    "sections": {
+      "character": "Personagem",
+      "abilities": "Atributos",
+      "combat": "Combate",
+      "saves": "Salvaguardas",
+      "skills": "Perícias",
+      "spells": "Magias",
+      "equipment": "Equipamento",
+      "features": "Características e talentos",
+      "notes": "Notas"
+    },
+    "fields": {
+      "class": "Classe",
+      "level": "Nível",
+      "species": "Espécie",
+      "background": "Antecedente",
+      "alignment": "Tendência",
+      "xp": "Experiência",
+      "hp": "Pontos de vida",
+      "tempHp": "Pontos de vida temporários",
+      "ac": "Classe de armadura",
+      "initiative": "Iniciativa",
+      "speed": "Deslocamento",
+      "pb": "Bônus de proficiência",
+      "hitDice": "Dados de vida",
+      "deathSuccesses": "Salvaguardas contra morte: sucessos",
+      "deathFailures": "Salvaguardas contra morte: falhas",
+      "passivePerception": "Percepção passiva",
+      "spellAbility": "Atributo de conjuração",
+      "spellDc": "CD de resistência de magia",
+      "spellAttack": "Bônus de ataque de magia",
+      "slots": "Espaços de magia de nível {{n}}",
+      "spellList": "Magias conhecidas e preparadas",
+      "equipment": "Equipamento",
+      "features": "Características de classe, espécie e talentos",
+      "notes": "Notas"
+    },
+    "abilities": {
+      "str": "Força",
+      "dex": "Destreza",
+      "con": "Constituição",
+      "int": "Inteligência",
+      "wis": "Sabedoria",
+      "cha": "Carisma"
+    },
+    "abbr": {
+      "str": "FOR",
+      "dex": "DES",
+      "con": "CON",
+      "int": "INT",
+      "wis": "SAB",
+      "cha": "CAR"
+    },
+    "skills": {
+      "acrobatics": "Acrobacia",
+      "animalHandling": "Adestrar animais",
+      "arcana": "Arcanismo",
+      "athletics": "Atletismo",
+      "deception": "Enganação",
+      "history": "História",
+      "insight": "Intuição",
+      "intimidation": "Intimidação",
+      "investigation": "Investigação",
+      "medicine": "Medicina",
+      "nature": "Natureza",
+      "perception": "Percepção",
+      "performance": "Atuação",
+      "persuasion": "Persuasão",
+      "religion": "Religião",
+      "sleightOfHand": "Prestidigitação",
+      "stealth": "Furtividade",
+      "survival": "Sobrevivência"
+    },
+    "coins": {
+      "cp": "Peças de cobre",
+      "sp": "Peças de prata",
+      "ep": "Peças de electro",
+      "gp": "Peças de ouro",
+      "pp": "Peças de platina"
+    }
+  }
+}

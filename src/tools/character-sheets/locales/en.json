@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Character Sheets",
+    "description": "Sheets for role-playing games: a 5th Edition template with calculated modifiers, or a free-form sheet with your own fields and bars.",
+    "tags": [
+      "RPG",
+      "5th Edition"
+    ]
+  },
+  "list": {
+    "empty": "No characters yet. Create your first one or import one.",
+    "new": "New character",
+    "import": "Import",
+    "importError": "That file isn't a valid sheet.",
+    "imported": "Character imported",
+    "updated": "Edited {{date}}",
+    "templates": {
+      "5e": "5th Edition",
+      "blank": "Free-form"
+    },
+    "deleteNamed": "Delete {{name}}"
+  },
+  "create": {
+    "title": "New character",
+    "name": "Name",
+    "namePlaceholder": "Character name",
+    "template": "Template",
+    "t5e": "5th Edition (SRD 5.2.1)",
+    "t5eHint": "Abilities, saves, skills, combat, spells and equipment, with modifiers and proficiency calculated for you.",
+    "blank": "Free-form",
+    "blankHint": "Start with a health bar and notes, then add any sections and fields you want.",
+    "create": "Create",
+    "cancel": "Cancel",
+    "unnamed": "Unnamed"
+  },
+  "sheet": {
+    "back": "Characters",
+    "edit": "Edit fields",
+    "done": "Done",
+    "export": "Export",
+    "delete": "Delete",
+    "confirmDelete": "Really delete?",
+    "addField": "Add field",
+    "addSection": "Add section",
+    "newSection": "New section",
+    "newField": "New field",
+    "kind": "Type",
+    "kinds": {
+      "text": "Text",
+      "longtext": "Long text",
+      "number": "Number",
+      "bar": "Bar",
+      "check": "Checkbox"
+    },
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "removeSection": "Remove section",
+    "sectionTitle": "Section title",
+    "fieldLabel": "Field name",
+    "max": "Max",
+    "less": "Decrease",
+    "more": "Increase",
+    "prof": {
+      "0": "Not proficient",
+      "1": "Proficient",
+      "2": "Expertise"
+    },
+    "profHint": "Tap the circle: proficient or expertise",
+    "modifier": "Modifier",
+    "emptySection": "Empty section: add a field.",
+    "license": "License for the 5th Edition content"
+  },
+  "blank": {
+    "general": "General",
+    "health": "Health",
+    "notes": "Notes"
+  },
+  "t5e": {
+    "sections": {
+      "character": "Character",
+      "abilities": "Abilities",
+      "combat": "Combat",
+      "saves": "Saving throws",
+      "skills": "Skills",
+      "spells": "Spellcasting",
+      "equipment": "Equipment",
+      "features": "Features and feats",
+      "notes": "Notes"
+    },
+    "fields": {
+      "class": "Class",
+      "level": "Level",
+      "species": "Species",
+      "background": "Background",
+      "alignment": "Alignment",
+      "xp": "Experience points",
+      "hp": "Hit points",
+      "tempHp": "Temporary hit points",
+      "ac": "Armor class",
+      "initiative": "Initiative",
+      "speed": "Speed",
+      "pb": "Proficiency bonus",
+      "hitDice": "Hit dice",
+      "deathSuccesses": "Death saves: successes",
+      "deathFailures": "Death saves: failures",
+      "passivePerception": "Passive perception",
+      "spellAbility": "Spellcasting ability",
+      "spellDc": "Spell save DC",
+      "spellAttack": "Spell attack bonus",
+      "slots": "Level {{n}} spell slots",
+      "spellList": "Known and prepared spells",
+      "equipment": "Equipment",
+      "features": "Class, species and feat features",
+      "notes": "Notes"
+    },
+    "abilities": {
+      "str": "Strength",
+      "dex": "Dexterity",
+      "con": "Constitution",
+      "int": "Intelligence",
+      "wis": "Wisdom",
+      "cha": "Charisma"
+    },
+    "abbr": {
+      "str": "STR",
+      "dex": "DEX",
+      "con": "CON",
+      "int": "INT",
+      "wis": "WIS",
+      "cha": "CHA"
+    },
+    "skills": {
+      "acrobatics": "Acrobatics",
+      "animalHandling": "Animal Handling",
+      "arcana": "Arcana",
+      "athletics": "Athletics",
+      "deception": "Deception",
+      "history": "History",
+      "insight": "Insight",
+      "intimidation": "Intimidation",
+      "investigation": "Investigation",
+      "medicine": "Medicine",
+      "nature": "Nature",
+      "perception": "Perception",
+      "performance": "Performance",
+      "persuasion": "Persuasion",
+      "religion": "Religion",
+      "sleightOfHand": "Sleight of Hand",
+      "stealth": "Stealth",
+      "survival": "Survival"
+    },
+    "coins": {
+      "cp": "Copper pieces",
+      "sp": "Silver pieces",
+      "ep": "Electrum pieces",
+      "gp": "Gold pieces",
+      "pp": "Platinum pieces"
+    }
+  }
+}

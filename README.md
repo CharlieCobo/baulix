@@ -48,12 +48,31 @@ pnpm --filter @baulix/web preview   # sirve el build (para probar la PWA)
 
 Para probar en el móvil en la misma red: `pnpm --filter @baulix/web dev --host`.
 
+## App móvil (Expo)
+
+`apps/mobile` es la app nativa para Android e iOS, hecha con Expo y Expo Router. Usa la misma lógica, textos y temas que la web (`@baulix/core`). Por ahora incluye la portada (temas, idiomas, buscador), **Dados** y **El Elegido**; los juegos y las hojas de personaje irán llegando.
+
+**Probarla en tu móvil con Expo Go**
+
+1. Instala **Expo Go** desde App Store o Google Play.
+2. En el ordenador, en la raíz del repo: `pnpm install` y luego `pnpm mobile`.
+3. Escanea el QR que aparece: con la cámara en iPhone o desde Expo Go en Android. El móvil y el ordenador tienen que estar en la misma red; si no, usa `pnpm mobile --tunnel`.
+
+Con cada cambio que guardes, la app se recarga sola.
+
+**Builds** (cuando haga falta): con [EAS](https://docs.expo.dev/build/introduction/). `eas.json` ya trae tres perfiles: `development` (development build con el cliente de desarrollo), `preview` (APK para compartir) y `production` (tiendas). Desde `apps/mobile`: `npx eas-cli build --profile preview --platform android`.
+
+Notas:
+
+- Hay una sola versión de React en todo el workspace (`pnpm.overrides` en la raíz), para que no haya dos copias de React con `node_modules` hoisted.
+- Para añadir dependencias nativas usa `npx expo install <paquete>` dentro de `apps/mobile`: elige la versión compatible con el SDK.
+
 ## Arquitectura
 
 ```
 apps/
   web/            # la PWA (Vite + React): lo que se publica en GitHub Pages
-  mobile/         # la app nativa (Expo), en construcción
+  mobile/         # la app nativa (Expo + Expo Router)
 packages/
   core/           # @baulix/core: lógica, textos y temas compartidos. Sin React ni DOM
     dice.ts         # motor de dados

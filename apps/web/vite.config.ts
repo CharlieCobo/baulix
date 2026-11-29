@@ -40,6 +40,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // /app/ es la versión web de la app móvil (Expo): ni se precachea ni se redirige al index de la PWA
+        globIgnores: ['app/**'],
+        navigateFallbackDenylist: [/\/app\//],
       },
       devOptions: { enabled: false },
     }),

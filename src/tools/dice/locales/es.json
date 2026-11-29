@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Dados",
+    "description": "Tira dados de cualquier número de caras, varios a la vez, con modificador, ventaja o desventaja. Guarda tus tiradas favoritas.",
+    "tags": [
+      "Rol",
+      "Mesa"
+    ]
+  },
+  "formula": {
+    "label": "Fórmula",
+    "placeholder": "Ej.: 2d6+3 o 4d6kh3",
+    "invalid": "Fórmula no válida. Prueba con 2d6+3, d20 o 4d6kh3.",
+    "clear": "Borrar",
+    "help": "kh3: quedarse con los 3 más altos · kl1: con el más bajo"
+  },
+  "dice": {
+    "label": "Añadir dado",
+    "add": "Añadir d{{n}}",
+    "custom": "Caras",
+    "customAdd": "Añadir dado de caras personalizadas"
+  },
+  "modifier": {
+    "label": "Modificador",
+    "less": "Restar 1",
+    "more": "Sumar 1"
+  },
+  "advantage": {
+    "label": "d20",
+    "normal": "Normal",
+    "advantage": "Ventaja",
+    "disadvantage": "Desventaja"
+  },
+  "roll": "Tirar",
+  "rolling": "Tirando…",
+  "total": "Total",
+  "crit": {
+    "success": "¡Crítico!",
+    "failure": "Pifia"
+  },
+  "favorites": {
+    "title": "Favoritas",
+    "save": "Guardar en favoritas",
+    "remove": "Quitar {{f}} de favoritas",
+    "empty": "Guarda aquí las tiradas que más uses."
+  },
+  "history": {
+    "title": "Historial",
+    "clear": "Borrar historial",
+    "empty": "Aún no has tirado.",
+    "again": "Repetir {{f}}"
+  }
+}

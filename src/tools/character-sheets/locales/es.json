@@ -157,5 +157,16 @@
       "gp": "Piezas de oro",
       "pp": "Piezas de platino"
     }
+  },
+  "roll": {
+    "title": "Tirada de {{label}}",
+    "tap": "Tirar {{label}} ({{bonus}})",
+    "close": "Cerrar",
+    "again": "Repetir",
+    "normal": "Normal",
+    "advantage": "Ventaja",
+    "disadvantage": "Desventaja",
+    "success": "¡Crítico!",
+    "failure": "Pifia"
   }
 }

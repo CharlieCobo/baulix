@@ -157,5 +157,16 @@
       "gp": "Gold pieces",
       "pp": "Platinum pieces"
     }
+  },
+  "roll": {
+    "title": "{{label}} roll",
+    "tap": "Roll {{label}} ({{bonus}})",
+    "close": "Close",
+    "again": "Reroll",
+    "normal": "Normal",
+    "advantage": "Advantage",
+    "disadvantage": "Disadvantage",
+    "success": "Critical!",
+    "failure": "Fumble"
   }
 }

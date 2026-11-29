@@ -15,7 +15,7 @@
       "tools": "Ferramentas"
     },
     "noResultsTools": "Nenhuma ferramenta corresponde a \"{{query}}\".",
-    "toolsSoon": "Em breve: dados"
+    "toolsSoon": "Mais ferramentas em breve"
   },
   "game": {
     "back": "Voltar ao baú",

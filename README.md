@@ -19,12 +19,13 @@ Baúl de minijuegos para el móvil, en español, inglés y portugués. PWA hecha
 
 ## Herramientas
 
-Utilidades para jugar con amigos, en su propia pestaña del listado. Usan el mismo contrato que los juegos (`defineTool` en `@core/game`), viven en `src/tools/<id>/` y siguen las mismas reglas de aislamiento: solo pueden importar de `@core`.
+Utilidades para jugar con amigos, en su propia pestaña del listado. El motor de dados (`@core/lib/dice`) es compartido: lo usan la herramienta Dados y las tiradas de las hojas. Usan el mismo contrato que los juegos (`defineTool` en `@core/game`), viven en `src/tools/<id>/` y siguen las mismas reglas de aislamiento: solo pueden importar de `@core`.
 
 | Herramienta | Descripción |
 | --- | --- |
 | **El Elegido** | Cada uno pone un dedo en la pantalla y, tras unos segundos sin moverse, el azar decide. Modos: **Uno** (un elegido), **Varios** (2–4 elegidos) y **Equipos** (2–4 equipos equilibrados). Multitáctil con Pointer Events, cuenta atrás con anillo, vibración y sorteo justo (Fisher-Yates). |
-| **Hojas de personaje** | Varios personajes guardados en el navegador. Plantilla de **5.ª edición (SRD 5.2.1)**: características con su modificador, salvaciones y 18 habilidades con competencia o pericia, iniciativa, bonificador de competencia y percepción pasiva calculados, barras de puntos de golpe, dados de golpe, salvaciones contra muerte y espacios de conjuro. Plantilla **Libre** para cualquier juego: secciones y campos propios (texto, texto largo, número, barra, casilla). Modo de edición para renombrar, reordenar, añadir y quitar. Exporta e importa en JSON. |
+| **Dados** | d4, d6, d8, d10, d12, d20, d100 y dados de caras personalizadas; varios a la vez y modificador con botones, o fórmula escrita (`2d6+3`, `1d8+1d6-1`, `4d6kh3`, `2d20kl1`). Ventaja y desventaja en el d20, críticos y pifias, animación y vibración. Historial de las últimas 30 tiradas y favoritas. |
+| **Hojas de personaje** | Varios personajes guardados en el navegador. Plantilla de **5.ª edición (SRD 5.2.1)**: características con su modificador, salvaciones y 18 habilidades con competencia o pericia, iniciativa, bonificador de competencia y percepción pasiva calculados, barras de puntos de golpe, dados de golpe, salvaciones contra muerte y espacios de conjuro. Plantilla **Libre** para cualquier juego: secciones y campos propios (texto, texto largo, número, barra, casilla). Modo de edición para renombrar, reordenar, añadir y quitar. Exporta e importa en JSON. Tocando el bonificador de una habilidad, salvación, característica o la iniciativa se tira 1d20 con él sumado (con ventaja o desventaja). |
 
 ### Licencia del contenido de 5.ª edición
 

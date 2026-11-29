@@ -1,0 +1,216 @@
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Opciones: se bloquean mientras hay dedos en la pantalla */
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s;
+}
+.locked {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.segmented {
+  display: flex;
+  width: 100%;
+  background: var(--panel);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+.segmented button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 4px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--cell);
+  color: var(--text);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.stepper strong {
+  min-width: 18px;
+  text-align: center;
+  color: var(--text);
+  font-size: 18px;
+}
+.stepper button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--panel);
+  font-size: 20px;
+  cursor: pointer;
+}
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Zona de dedos */
+.area {
+  position: relative;
+  height: calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--muted);
+  pointer-events: none;
+  transition: top 0.3s, transform 0.3s;
+}
+.hint span {
+  animation: fade 0.25s ease-out;
+}
+.hint small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.hintTop {
+  top: 18px;
+  transform: none;
+}
+.done .hint {
+  color: var(--text);
+}
+
+.finger {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.6, 1),
+    opacity 0.3s;
+  animation: land 0.2s ease-out;
+}
+.core {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--c) 60%, transparent);
+  animation: breathe 0.9s ease-in-out infinite alternate;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 352;
+  stroke-dashoffset: 352;
+  animation: arm var(--arm) linear forwards;
+}
+.label {
+  position: absolute;
+  top: 100%;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c);
+}
+
+/* Resultado */
+.chosen {
+  transform: scale(1.45);
+  z-index: 2;
+}
+.chosen .core {
+  animation: none;
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--c) 35%, transparent),
+    0 0 50px var(--c);
+}
+.out {
+  opacity: 0.15;
+  transform: scale(0.7);
+}
+.flood {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.2;
+  pointer-events: none;
+  animation: flood 0.8s ease-out forwards;
+}
+
+@keyframes land {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scale(0.9);
+  }
+}
+@keyframes arm {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes flood {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(45);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

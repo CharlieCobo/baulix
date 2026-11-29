@@ -15,6 +15,8 @@ export default defineConfig({
     alias: [
       { find: /^@games$/, replacement: src('games/index.ts') },
       { find: /^@games\//, replacement: src('games/') },
+      { find: /^@tools$/, replacement: src('tools/index.ts') },
+      { find: /^@tools\//, replacement: src('tools/') },
       { find: /^@core\//, replacement: src('core/') },
       { find: /^@app\//, replacement: src('app/') },
     ],

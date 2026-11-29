@@ -38,6 +38,12 @@
       ],
       "@games/*": [
         "./src/games/*"
+      ],
+      "@tools": [
+        "./src/tools/index.ts"
+      ],
+      "@tools/*": [
+        "./src/tools/*"
       ]
     }
   },

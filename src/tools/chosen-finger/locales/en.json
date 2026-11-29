@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Chosen Finger",
+    "description": "Everyone puts a finger on the screen and chance decides: who goes first, who pays, or how teams are split.",
+    "tags": [
+      "2+ players",
+      "Picker"
+    ]
+  },
+  "modes": {
+    "label": "Mode",
+    "one": "One",
+    "many": "Several",
+    "teams": "Teams"
+  },
+  "count": {
+    "many": "Chosen",
+    "teams": "Teams",
+    "less": "Fewer",
+    "more": "More"
+  },
+  "hint": {
+    "empty": "Everyone, put one finger on the screen",
+    "needMore_one": "{{count}} more finger needed",
+    "needMore_other": "{{count}} more fingers needed",
+    "arming": "Nobody move…",
+    "one": "The chosen one!",
+    "many": "The chosen ones!",
+    "teams": "Teams are set!",
+    "again": "Lift your fingers to go again"
+  },
+  "team": "Team {{n}}",
+  "area": "Area to place your fingers"
+}

@@ -10,7 +10,8 @@ export function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/juegos/:id" element={<GamePage />} />
+        <Route path="/juegos/:id" element={<GamePage kind="game" />} />
+        <Route path="/herramientas/:id" element={<GamePage kind="tool" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <ReloadPrompt />

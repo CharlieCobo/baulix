@@ -17,6 +17,14 @@ Baúl de minijuegos para el móvil, en español, inglés y portugués. PWA hecha
 | **Buscaminas** | Descubre las casillas sin pisar minas. Tableros en vertical (9×9, 10×14, 12×18), primer toque siempre seguro, pulsación larga o modo bandera, abrir alrededor de un número, apertura en cascada y carita clásica. Récord: mejor tiempo por dificultad. |
 | **Timbiriche** | Une puntos para cerrar cajas; cerrar una caja da otro turno. Tableros 4×4, 5×6 y 6×8, 2 jugadores o contra la CPU (Fácil, Normal, Difícil, que sacrifica las cadenas más cortas). Récord: racha invicto contra la CPU por dificultad. |
 
+## Herramientas
+
+Utilidades para jugar con amigos, en su propia pestaña del listado. Usan el mismo contrato que los juegos (`defineTool` en `@core/game`), viven en `src/tools/<id>/` y siguen las mismas reglas de aislamiento: solo pueden importar de `@core`.
+
+| Herramienta | Descripción |
+| --- | --- |
+| **El Elegido** | Cada uno pone un dedo en la pantalla y, tras unos segundos sin moverse, el azar decide. Modos: **Uno** (un elegido), **Varios** (2–4 elegidos) y **Equipos** (2–4 equipos equilibrados). Multitáctil con Pointer Events, cuenta atrás con anillo, vibración y sorteo justo (Fisher-Yates). |
+
 ## Desarrollo
 
 ```bash

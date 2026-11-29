@@ -26,9 +26,15 @@ export interface GameManifest<Id extends string = string, Messages extends GameM
   }
 }
 
+/** Las herramientas (dados, selector…) usan el mismo contrato que los juegos. */
+export type ToolManifest<Id extends string = string, Messages extends GameMetaMessages = GameMetaMessages> = GameManifest<Id, Messages>
+
 /** Helper para declarar un juego conservando los tipos literales de id y textos. */
 export function defineGame<const Id extends string, Messages extends GameMetaMessages>(
   manifest: GameManifest<Id, Messages>,
 ): GameManifest<Id, Messages> {
   return manifest
 }
+
+/** Helper para declarar una herramienta (mismo contrato que un juego, sin récords). */
+export const defineTool = defineGame

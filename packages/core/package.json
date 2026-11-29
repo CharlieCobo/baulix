@@ -1,0 +1,23 @@
+{
+  "name": "@baulix/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "L\u00f3gica, textos y temas compartidos por la web y la app m\u00f3vil de Baulix. Sin React ni DOM.",
+  "exports": {
+    "./dice": "./src/dice.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./theme": "./src/theme/index.ts",
+    "./locales/*": "./src/locales/*",
+    "./tools/*": "./src/tools/*/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

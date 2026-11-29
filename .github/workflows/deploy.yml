@@ -32,6 +32,12 @@ jobs:
       - run: pnpm build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+      # Versión web de la app móvil (Expo) en /app/, para probarla desde el navegador del móvil
+      - run: pnpm --filter @baulix/mobile exec expo export --platform web --output-dir ../web/dist/app
+        env:
+          CI: 1
+      # Enlaces directos a pantallas de la app (p. ej. /app/tools/dice) en GitHub Pages
+      - run: cp apps/web/dist/app/index.html apps/web/dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist

@@ -6,8 +6,9 @@ import tseslint from 'typescript-eslint'
 
 /**
  * Capas de la arquitectura:
- *   app   → puede usar core y games
+ *   app   → puede usar core, games y tools
  *   games → cada juego es un módulo aislado: solo puede usar @core
+ *   tools → igual que los juegos (selector, dados…): solo @core
  *   core  → no depende de nadie
  */
 const noApp = { group: ['@app', '@app/*'], message: 'Solo app puede importar de @app.' }
@@ -16,9 +17,14 @@ const noGames = {
   message: 'Un juego no puede depender de otro juego. Lo compartido va en @core.',
 }
 
-/** Prohíbe salir de la carpeta del juego con rutas relativas (usa @core en su lugar). */
-const gameDepthRule = (depth) => ({
-  files: [`src/games/*/${'*/'.repeat(depth)}*.{ts,tsx}`],
+const noTools = {
+  group: ['@tools', '@tools/*'],
+  message: 'Una herramienta o un juego no puede depender de una herramienta. Lo compartido va en @core.',
+}
+
+/** Prohíbe salir de la carpeta del módulo con rutas relativas (usa @core en su lugar). */
+const moduleDepthRule = (folder, depth) => ({
+  files: [`src/${folder}/*/${'*/'.repeat(depth)}*.{ts,tsx}`],
   rules: {
     'no-restricted-imports': [
       'error',
@@ -26,9 +32,10 @@ const gameDepthRule = (depth) => ({
         patterns: [
           noApp,
           noGames,
+          noTools,
           {
             regex: `^(\\.\\./){${depth + 1},}`,
-            message: 'No salgas del módulo del juego con rutas relativas: usa @core.',
+            message: 'No salgas del módulo con rutas relativas: usa @core.',
           },
         ],
       },
@@ -57,13 +64,12 @@ export default tseslint.config(
           patterns: [
             { ...noApp, message: 'core no puede depender de app.' },
             { ...noGames, message: 'core no puede depender de los juegos.' },
-            { regex: '^(\\.\\./)+(app|games)(/|$)', message: 'core no puede depender de app ni de games.' },
+            { ...noTools, message: 'core no puede depender de las herramientas.' },
+            { regex: '^(\\.\\./)+(app|games|tools)(/|$)', message: 'core no puede depender de app, games ni tools.' },
           ],
         },
       ],
     },
   },
-  gameDepthRule(0),
-  gameDepthRule(1),
-  gameDepthRule(2),
+  ...['games', 'tools'].flatMap((folder) => [0, 1, 2].map((depth) => moduleDepthRule(folder, depth))),
 )

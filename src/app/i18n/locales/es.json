@@ -4,11 +4,18 @@
     "subtitle": "Tu baúl de minijuegos",
     "comingSoon": "Más juegos próximamente",
     "best": "Récord: {{score}}",
-    "search": "Buscar juego",
+    "search": "Buscar",
     "searchPlaceholder": "Buscar por nombre",
     "clear": "Borrar búsqueda",
     "searching": "Buscando…",
-    "noResults": "No hay ningún juego que coincida con «{{query}}»."
+    "noResults": "No hay ningún juego que coincida con «{{query}}».",
+    "tabs": {
+      "label": "Secciones",
+      "games": "Juegos",
+      "tools": "Herramientas"
+    },
+    "noResultsTools": "No hay ninguna herramienta que coincida con «{{query}}».",
+    "toolsSoon": "Próximamente: dados y hojas de personaje"
   },
   "game": {
     "back": "Volver al baúl",

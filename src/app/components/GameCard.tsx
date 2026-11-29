@@ -4,9 +4,10 @@ import { Link } from 'react-router'
 import { formatCompact } from '@core/lib/formatCompact'
 import { useBestScore } from '@core/scores'
 import type { Game } from '@games'
+import type { Tool } from '@tools'
 import styles from '../pages/Home.module.css'
 
-export function GameCard({ id, accent, Icon, score }: Game) {
+export function GameCard({ id, accent, Icon, score, to }: (Game | Tool) & { to: string }) {
   const { t, i18n } = useTranslation([id, 'common'])
   const best = useBestScore(id, undefined, score)
   const format = score?.format ?? formatCompact
@@ -16,7 +17,7 @@ export function GameCard({ id, accent, Icon, score }: Game) {
 
   return (
     <Link
-      to={`/juegos/${id}`}
+      to={to}
       className={styles.card}
       style={{ '--accent': accent } as CSSProperties}
     >

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "O Escolhido",
+    "description": "Cada um coloca um dedo na tela e o acaso escolhe: quem começa, quem paga ou como ficam os times.",
+    "tags": [
+      "2+ jogadores",
+      "Sorteio"
+    ]
+  },
+  "modes": {
+    "label": "Modo",
+    "one": "Um",
+    "many": "Vários",
+    "teams": "Times"
+  },
+  "count": {
+    "many": "Escolhidos",
+    "teams": "Times",
+    "less": "Menos",
+    "more": "Mais"
+  },
+  "hint": {
+    "empty": "Cada um coloque um dedo na tela",
+    "needMore_one": "Falta {{count}} dedo",
+    "needMore_other": "Faltam {{count}} dedos",
+    "arming": "Ninguém se mexe…",
+    "one": "O escolhido!",
+    "many": "Os escolhidos!",
+    "teams": "Times formados!",
+    "again": "Tirem os dedos para repetir"
+  },
+  "team": "Time {{n}}",
+  "area": "Área para colocar os dedos"
+}

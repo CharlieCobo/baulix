@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "El Elegido",
+    "description": "Cada uno pone un dedo en la pantalla y el azar elige: quién empieza, quién paga o cómo se forman los equipos.",
+    "tags": [
+      "2+ jugadores",
+      "Sorteo"
+    ]
+  },
+  "modes": {
+    "label": "Modo",
+    "one": "Uno",
+    "many": "Varios",
+    "teams": "Equipos"
+  },
+  "count": {
+    "many": "Elegidos",
+    "teams": "Equipos",
+    "less": "Menos",
+    "more": "Más"
+  },
+  "hint": {
+    "empty": "Poned un dedo cada uno en la pantalla",
+    "needMore_one": "Falta {{count}} dedo más",
+    "needMore_other": "Faltan {{count}} dedos más",
+    "arming": "Que nadie se mueva…",
+    "one": "¡El elegido!",
+    "many": "¡Los elegidos!",
+    "teams": "¡Equipos hechos!",
+    "again": "Levantad los dedos para repetir"
+  },
+  "team": "Equipo {{n}}",
+  "area": "Zona para poner los dedos"
+}

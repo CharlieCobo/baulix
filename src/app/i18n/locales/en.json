@@ -4,11 +4,18 @@
     "subtitle": "Your mini-game chest",
     "comingSoon": "More games coming soon",
     "best": "Best: {{score}}",
-    "search": "Search games",
+    "search": "Search",
     "searchPlaceholder": "Search by name",
     "clear": "Clear search",
     "searching": "Searching…",
-    "noResults": "No games match “{{query}}”."
+    "noResults": "No games match “{{query}}”.",
+    "tabs": {
+      "label": "Sections",
+      "games": "Games",
+      "tools": "Tools"
+    },
+    "noResultsTools": "No tool matches \"{{query}}\".",
+    "toolsSoon": "Coming soon: dice and character sheets"
   },
   "game": {
     "back": "Back to the chest",

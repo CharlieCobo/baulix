@@ -4,22 +4,24 @@ import { Link, useParams } from 'react-router'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import { Shell } from '../components/Shell'
 import { findGame, type Game } from '@games'
+import { findTool, type Tool } from '@tools'
 import { NotFound } from './NotFound'
 import styles from './GamePage.module.css'
 
-export function GamePage() {
+/** Pantalla de un juego o de una herramienta: misma cabecera y carga bajo demanda. */
+export function GamePage({ kind }: { kind: 'game' | 'tool' }) {
   const { id } = useParams()
-  const game = findGame(id)
-  return game ? <GameView game={game} /> : <NotFound />
+  const module = kind === 'game' ? findGame(id) : findTool(id)
+  return module ? <GameView module={module} backTo={kind === 'tool' ? '/?seccion=herramientas' : '/'} /> : <NotFound />
 }
 
-function GameView({ game: { id, Component } }: { game: Game }) {
+function GameView({ module: { id, Component }, backTo }: { module: Game | Tool; backTo: string }) {
   const { t } = useTranslation(['common', id])
 
   return (
     <Shell>
       <div className={styles.top}>
-        <Link to="/" className={styles.back} aria-label={t('game.back')}>
+        <Link to={backTo} className={styles.back} aria-label={t('game.back')}>
           ←
         </Link>
         <h1 className={styles.title}>{t('meta.title', { ns: id })}</h1>

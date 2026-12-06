@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "Batalha Orbital",
+    "description": "Esconda sua frota estelar e destrua a do rival atirando às cegas no setor dele. Acertou, atira de novo.",
+    "tags": [
+      "2 jogadores",
+      "vs CPU",
+      "estratégia"
+    ]
+  },
+  "modes": {
+    "label": "Modo de jogo",
+    "pvp": "2 jogadores",
+    "cpu": "Contra a CPU",
+    "pvpHint": "Passem o celular: cada um posiciona a frota sem o outro olhar.",
+    "cpuHint": "A CPU varre o setor por zonas e, no Difícil, calcula onde é mais provável que você esteja."
+  },
+  "level": {
+    "label": "Dificuldade",
+    "easy": "Fácil",
+    "normal": "Normal",
+    "hard": "Difícil"
+  },
+  "players": {
+    "you": "Você",
+    "p1": "Jogador 1",
+    "p2": "Jogador 2",
+    "cpu": "CPU"
+  },
+  "ships": {
+    "mothership": "Nave-mãe",
+    "cruiser": "Cruzador estelar",
+    "destroyer": "Destróier",
+    "frigate": "Fragata",
+    "fighter": "Caça"
+  },
+  "place": {
+    "title": "Posicione sua frota",
+    "titlePlayer": "<player>{{name}}</player>: posicione sua frota",
+    "secret": "Ninguém olhando 👀 Escolha uma nave e toque no setor.",
+    "hint": "Escolha uma nave e toque no setor para posicioná-la. Toque numa nave posicionada para movê-la ou girá-la.",
+    "fleet": "Sua frota",
+    "board": "Seu setor",
+    "horizontal": "Horizontal",
+    "vertical": "Vertical",
+    "random": "Aleatória",
+    "clear": "Limpar",
+    "ready": "Ao combate!",
+    "missing_one": "Falta {{count}} nave",
+    "missing_other": "Faltam {{count}} naves"
+  },
+  "handoff": {
+    "title": "Passe o celular para <player>{{name}}</player>",
+    "place": "É a vez de posicionar a frota. Sem olhar!",
+    "turn": "É a vez de atirar.",
+    "ready": "Sou {{name}}, vamos!",
+    "pass": "Passar o celular para {{name}}"
+  },
+  "battle": {
+    "enemy": "Setor inimigo",
+    "own": "Sua frota",
+    "ownOf": "Frota de {{name}}",
+    "cell": "Linha {{row}}, coluna {{col}}",
+    "unknown": "inexplorado",
+    "miss": "vazio",
+    "hit": "acerto",
+    "sunk": "destruída",
+    "ship": "nave"
+  },
+  "status": {
+    "yourTurn": "Sua vez: escolha onde atirar",
+    "turn": "Atira <player>{{name}}</player>",
+    "thinking": "A CPU está mirando…",
+    "miss": "No vazio 🌌",
+    "hit": "Acerto! 💥 Atire de novo",
+    "sunk": "{{ship}} fora de combate! 🔥 Continue",
+    "youWin": "Vitória! Frota inimiga destruída 🎉",
+    "youLose": "A CPU destruiu sua frota",
+    "win": "Ganha <player>{{name}}</player>! 🎉",
+    "cpu": {
+      "miss": "A CPU atira no vazio",
+      "hit": "A CPU te acertou! 💥",
+      "sunk": "A CPU tirou de combate sua {{ship}}"
+    }
+  },
+  "stats": {
+    "shots": "Tiros",
+    "accuracy": "Precisão"
+  },
+  "streak": {
+    "current": "Sequência invicta",
+    "best": "Melhor: {{count}}",
+    "newBest": "Nova melhor sequência!",
+    "rules": "A sequência soma cada vitória seguida contra a CPU. Perder ou abandonar uma batalha iniciada a zera."
+  },
+  "actions": {
+    "play": "Jogar",
+    "newGame": "Nova partida",
+    "menu": "Menu",
+    "record": "🏆 Melhor sequência: {{n}}",
+    "rules": "Frota: nave-mãe (5), cruzador (4), destróier (3), fragata (3) e caça (2). Acertou, atira de novo."
+  }
+}

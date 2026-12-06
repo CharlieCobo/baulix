@@ -8,6 +8,7 @@ import followTheLight from './follow-the-light'
 import fourInARow from './four-in-a-row'
 import minesweeper from './minesweeper'
 import dotsAndBoxes from './dots-and-boxes'
+import reversi from './reversi'
 
 /**
  * Baúl de juegos. Para añadir uno nuevo:
@@ -16,7 +17,7 @@ import dotsAndBoxes from './dots-and-boxes'
  *
  * Regla: un juego solo puede importar de @core, nunca de otro juego ni de @app.
  */
-export const games = [infiniteTicTacToe, snake, blocks, brickBash, tableTennis, hangman, followTheLight, fourInARow, minesweeper, dotsAndBoxes] as const
+export const games = [infiniteTicTacToe, snake, blocks, brickBash, tableTennis, hangman, followTheLight, fourInARow, minesweeper, dotsAndBoxes, reversi] as const
 
 export type Game = (typeof games)[number]
 export type GameId = Game['id']

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Reversi",
+    "description": "Encierra las fichas del rival para darles la vuelta. Gana quien acabe con más fichas de su color.",
+    "tags": [
+      "2 jugadores",
+      "vs CPU",
+      "estrategia"
+    ]
+  },
+  "modes": {
+    "label": "Modo de juego",
+    "pvp": "2 jugadores",
+    "cpu": "Contra CPU",
+    "pvpHint": "Os turnáis en el mismo móvil. Empieza quien perdió la anterior.",
+    "cpuHint": "Tú juegas con las negras. Las esquinas valen oro: la CPU lo sabe."
+  },
+  "level": {
+    "label": "Dificultad",
+    "easy": "Fácil",
+    "normal": "Normal",
+    "hard": "Difícil"
+  },
+  "players": {
+    "you": "Tú",
+    "p1": "Negras",
+    "p2": "Blancas",
+    "cpu": "CPU"
+  },
+  "status": {
+    "turn": "Turno de las <player>{{name}}</player>",
+    "yourTurn": "<player>Tu turno</player>",
+    "win": "¡Ganan las <player>{{name}}</player>! 🎉",
+    "youWin": "¡Has ganado! 🎉",
+    "youLose": "Gana la CPU",
+    "draw": "¡Empate! Mismas fichas",
+    "thinking": "La CPU está pensando…",
+    "passed": "{{name}}: sin jugada, pasa turno",
+    "passedYou": "No tienes jugada: pasas turno",
+    "passedCpu": "La CPU no tiene jugada y pasa"
+  },
+  "board": {
+    "label": "Tablero de Reversi",
+    "cell": "Fila {{row}}, columna {{col}}",
+    "empty": "vacía",
+    "legal": "puedes jugar aquí",
+    "black": "negra",
+    "white": "blanca"
+  },
+  "streak": {
+    "current": "Racha invicto",
+    "best": "Mejor: {{count}}",
+    "newBest": "¡Nueva mejor racha!",
+    "rules": "La racha suma cada victoria seguida contra la CPU (los empates no la rompen). Perder o abandonar una partida empezada la devuelve a 0."
+  },
+  "actions": {
+    "play": "Jugar",
+    "newGame": "Nueva partida",
+    "menu": "Menú",
+    "record": "🏆 Mejor racha: {{n}}",
+    "rules": "Juega donde encierres en línea recta (también en diagonal) fichas del rival. Si no puedes, pasas."
+  }
+}

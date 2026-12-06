@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Reversi",
+    "description": "Cerque as peças do rival para virá-las. Ganha quem terminar com mais peças da sua cor.",
+    "tags": [
+      "2 jogadores",
+      "vs CPU",
+      "estratégia"
+    ]
+  },
+  "modes": {
+    "label": "Modo de jogo",
+    "pvp": "2 jogadores",
+    "cpu": "Contra a CPU",
+    "pvpHint": "Revezem no mesmo celular. Quem perdeu começa a próxima.",
+    "cpuHint": "Você joga com as pretas. Os cantos valem ouro: a CPU sabe disso."
+  },
+  "level": {
+    "label": "Dificuldade",
+    "easy": "Fácil",
+    "normal": "Normal",
+    "hard": "Difícil"
+  },
+  "players": {
+    "you": "Você",
+    "p1": "Pretas",
+    "p2": "Brancas",
+    "cpu": "CPU"
+  },
+  "status": {
+    "turn": "Vez das <player>{{name}}</player>",
+    "yourTurn": "<player>Sua vez</player>",
+    "win": "Ganham as <player>{{name}}</player>! 🎉",
+    "youWin": "Você ganhou! 🎉",
+    "youLose": "A CPU ganhou",
+    "draw": "Empate! Mesmo número de peças",
+    "thinking": "A CPU está pensando…",
+    "passed": "{{name}}: sem jogada, passa a vez",
+    "passedYou": "Você não tem jogada: passa a vez",
+    "passedCpu": "A CPU não tem jogada e passa"
+  },
+  "board": {
+    "label": "Tabuleiro de Reversi",
+    "cell": "Linha {{row}}, coluna {{col}}",
+    "empty": "vazia",
+    "legal": "você pode jogar aqui",
+    "black": "preta",
+    "white": "branca"
+  },
+  "streak": {
+    "current": "Sequência invicta",
+    "best": "Melhor: {{count}}",
+    "newBest": "Nova melhor sequência!",
+    "rules": "A sequência soma cada vitória seguida contra a CPU (empates não a quebram). Perder ou abandonar uma partida iniciada a zera."
+  },
+  "actions": {
+    "play": "Jogar",
+    "newGame": "Nova partida",
+    "menu": "Menu",
+    "record": "🏆 Melhor sequência: {{n}}",
+    "rules": "Jogue onde cercar em linha reta (diagonais também) peças do rival. Se não puder, passa."
+  }
+}

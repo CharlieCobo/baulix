@@ -379,6 +379,8 @@
     var(--space);
   box-shadow: inset 0 0 0 1px var(--grid);
   touch-action: manipulation;
+  --neon: #00f0ff;
+  --neon2: #ff2bd6;
 }
 .mini {
   --gap: 1px;
@@ -404,44 +406,82 @@ button.cell:not(:disabled):active {
   background: rgb(143 163 255 / 0.18);
 }
 
-/* Casco de las naves: cápsula que une las casillas */
-.hull {
+/* Naves cyberpunk: casco oscuro con borde de neón, luces y motor */
+.shipSlot {
+  /* Absoluta dentro de su área de la rejilla: no cambia el alto de las filas */
   position: absolute;
-  /* Por encima de la rejilla de la casilla vecina, para que el casco se vea continuo */
+  inset: 0;
   z-index: 1;
-  inset: 14%;
-  background: var(--ship);
-  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.25);
+  pointer-events: none;
 }
-.horizontal.start {
-  inset: 14% calc(-1 * var(--gap)) 14% 10%;
-  border-radius: 999px 0 0 999px;
+.shipArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 1px var(--neon));
+  transition: filter 0.3s, opacity 0.3s;
 }
-.horizontal.mid {
-  inset: 14% calc(-1 * var(--gap)) 14% 0;
+.hullShape {
+  fill: #120f2b;
+  stroke: var(--neon);
+  stroke-width: 5;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
 }
-.horizontal.end {
-  inset: 14% 4% 14% 0;
-  /* Proa en punta */
-  clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%);
+.sector:not(.mini) .hullShape {
+  stroke-width: 1.8;
 }
-.vertical.start {
-  inset: 10% 14% calc(-1 * var(--gap)) 14%;
-  border-radius: 999px 999px 0 0;
+.mini .hullShape {
+  stroke-width: 1.2;
 }
-.vertical.mid {
-  inset: 0 14% calc(-1 * var(--gap)) 14%;
+.fin {
+  fill: #1c1640;
+  stroke: var(--neon2);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
 }
-.vertical.end {
-  inset: 0 14% 4% 14%;
-  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+.keel {
+  stroke: var(--neon2);
+  stroke-width: 3;
+  stroke-dasharray: 18 10;
+  opacity: 0.85;
 }
-.selectedShip {
-  background: color-mix(in srgb, var(--ship) 60%, #fff);
-  box-shadow: 0 0 10px var(--ship);
+.window {
+  fill: var(--neon);
+  opacity: 0.9;
 }
-.wreck {
-  background: color-mix(in srgb, var(--ship) 35%, #333);
+.sensor {
+  fill: var(--neon2);
+}
+.engine {
+  fill: var(--neon2);
+  animation: thrust 0.9s ease-in-out infinite alternate;
+}
+.shipSelected {
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 3px var(--neon));
+}
+.shipSelected .hullShape {
+  stroke: #fff;
+}
+/* Nave destruida: sin luz, en gris y con glitch */
+.shipSunk {
+  filter: none;
+  opacity: 0.6;
+  animation: glitch 0.5s steps(2) 2;
+}
+.shipSunk .hullShape {
+  fill: #1a1a24;
+  stroke: #5a5a70;
+}
+.shipSunk .fin {
+  stroke: #5a5a70;
+}
+.shipSunk .window,
+.shipSunk .sensor,
+.shipSunk .engine,
+.shipSunk .keel {
+  display: none;
 }
 
 /* Disparos */
@@ -527,6 +567,20 @@ button.cell:not(:disabled):active {
   font-weight: 700;
 }
 
+@keyframes thrust {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes glitch {
+  50% {
+    transform: translate(2px, -1px);
+    filter: drop-shadow(-2px 0 #ff2bd6) drop-shadow(2px 0 #00f0ff);
+  }
+}
 @keyframes blast {
   from {
     transform: scale(2.2);

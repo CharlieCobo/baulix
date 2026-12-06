@@ -1,32 +1,34 @@
-import { HIT, SHIP, SPACE } from './colors'
+import { HIT, NEON2, SHIP, SPACE } from './colors'
 
-/** Sector con estrellas, una nave y una mira sobre un impacto. */
+/** Sector con rejilla de neón, una nave cyberpunk y una mira sobre un impacto. */
 export function OrbitalBattleIcon({ size = 56 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
       <rect x={4} y={4} width={56} height={56} rx={10} fill={SPACE} />
-      {[
-        [14, 12],
-        [50, 16],
-        [44, 50],
-        [10, 44],
-        [30, 8],
-      ].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={1.1} fill="#fff" opacity={0.7} />
-      ))}
-      {/* Nave: casco alargado con proa en punta */}
-      <path d="M12 34 h22 l8 4 l-8 4 h-22 a4 4 0 0 1 0 -8 z" fill={SHIP} />
-      <rect x={16} y={36.5} width={3} height={3} rx={1} fill={SPACE} opacity={0.6} />
-      <rect x={23} y={36.5} width={3} height={3} rx={1} fill={SPACE} opacity={0.6} />
-      {/* Mira */}
-      <g stroke={HIT} strokeWidth={2.4} fill="none" strokeLinecap="round">
-        <circle cx={44} cy={24} r={8} />
-        <line x1={44} y1={12} x2={44} y2={17} />
-        <line x1={44} y1={31} x2={44} y2={36} />
-        <line x1={32} y1={24} x2={37} y2={24} />
-        <line x1={51} y1={24} x2={56} y2={24} />
+      <g stroke={SHIP} strokeOpacity={0.14} strokeWidth={1}>
+        {[18, 32, 46].map((k) => (
+          <g key={k}>
+            <line x1={k} y1={6} x2={k} y2={58} />
+            <line x1={6} y1={k} x2={58} y2={k} />
+          </g>
+        ))}
       </g>
-      <circle cx={44} cy={24} r={2.6} fill={HIT} />
+      {/* Nave: casco anguloso con borde de neón, aletas y motor */}
+      <path d="M16 31 L21 26 L36 26 L44 36 L36 46 L21 46 L16 41 Z" fill="#120f2b" stroke={SHIP} strokeWidth={1.8} strokeLinejoin="miter" />
+      <path d="M22 26 L26 20 L34 20 L32 26 Z M22 46 L26 52 L34 52 L32 46 Z" fill="#1c1640" stroke={NEON2} strokeWidth={1.2} />
+      <line x1={20} y1={36} x2={38} y2={36} stroke={NEON2} strokeWidth={1.4} strokeDasharray="3 2" />
+      <rect x={24} y={31} width={4} height={2} fill={SHIP} />
+      <rect x={30} y={31} width={4} height={2} fill={SHIP} />
+      <rect x={12} y={33} width={4} height={6} rx={1} fill={NEON2} />
+      {/* Mira */}
+      <g stroke={HIT} strokeWidth={2.2} fill="none" strokeLinecap="round">
+        <circle cx={46} cy={18} r={7} />
+        <line x1={46} y1={8} x2={46} y2={12} />
+        <line x1={46} y1={24} x2={46} y2={28} />
+        <line x1={36} y1={18} x2={40} y2={18} />
+        <line x1={52} y1={18} x2={56} y2={18} />
+      </g>
+      <circle cx={46} cy={18} r={2.4} fill={HIT} />
     </svg>
   )
 }

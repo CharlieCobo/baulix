@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { GRID, HIT, MISS, SHIP, SPACE } from '../colors'
 import { CELLS, colOf, isSunk, rowOf, type Ship, type Shot } from '../logic'
 import styles from '../OrbitalBattle.module.css'
+import { ShipArt } from './ShipArt'
 
 interface Props {
   ships: readonly Ship[]
@@ -21,12 +22,11 @@ interface Props {
   shake?: boolean
 }
 
-/** Parte de la nave que ocupa una casilla, para redondear proa y popa. */
-function segment(ship: Ship, i: number) {
-  const k = ship.cells.indexOf(i)
-  const part = ship.cells.length === 1 ? 'single' : k === 0 ? 'start' : k === ship.cells.length - 1 ? 'end' : 'mid'
-  return `${styles[part]} ${ship.orientation === 'h' ? styles.horizontal : styles.vertical}`
-}
+/** Posición en la rejilla de una casilla (todas se colocan a mano para poder superponer las naves). */
+const area = (i: number, rows = 1, cols = 1): CSSProperties => ({
+  gridRow: `${rowOf(i) + 1} / span ${rows}`,
+  gridColumn: `${colOf(i) + 1} / span ${cols}`,
+})
 
 export function SectorGrid({ ships, shots, reveal, label, mini, onCell, canTap, lastShot, selected, shake }: Props) {
   const { t } = useTranslation('orbital-battle')
@@ -50,26 +50,32 @@ export function SectorGrid({ ships, shots, reveal, label, mini, onCell, canTap, 
         const tappable = onCell && (canTap ? canTap(i) : shot === 0)
         const content = (
           <>
-            {visible && (
-              <span
-                className={`${styles.hull} ${segment(ship, i)} ${sunk ? styles.wreck : ''} ${selected === ship.id ? styles.selectedShip : ''}`}
-              />
-            )}
             {shot === 1 && <span className={styles.missMark} />}
             {shot === 2 && <span key={`${i}-hit`} className={`${styles.hitMark} ${sunk ? styles.sunkMark : ''}`} />}
             {lastShot === i && <span key={`${i}-last`} className={styles.lastMark} />}
           </>
         )
         return onCell ? (
-          <button key={i} type="button" role="gridcell" className={styles.cell} disabled={!tappable} onClick={() => onCell(i)} aria-label={cellLabel}>
+          <button key={i} type="button" role="gridcell" className={styles.cell} style={area(i)} disabled={!tappable} onClick={() => onCell(i)} aria-label={cellLabel}>
             {content}
           </button>
         ) : (
-          <span key={i} role="gridcell" className={styles.cell} aria-label={mini ? undefined : cellLabel}>
+          <span key={i} role="gridcell" className={styles.cell} style={area(i)} aria-label={mini ? undefined : cellLabel}>
             {content}
           </span>
         )
       })}
+      {/* Naves visibles, por encima de la rejilla y sin capturar los toques */}
+      {ships
+        .filter((s) => reveal === 'all' || isSunk(s, shots))
+        .map((s) => {
+          const vertical = s.orientation === 'v'
+          return (
+            <span key={s.id} className={styles.shipSlot} style={area(s.cells[0]!, vertical ? s.cells.length : 1, vertical ? 1 : s.cells.length)}>
+              <ShipArt id={s.id} size={s.cells.length} vertical={vertical} sunk={isSunk(s, shots)} selected={selected === s.id} />
+            </span>
+          )
+        })}
     </div>
   )
 }

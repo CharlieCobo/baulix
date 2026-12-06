@@ -17,6 +17,16 @@ import { App } from './app/App'
 import { requestPersistentStorage } from '@core/scores'
 import { applyTheme, getTheme } from '@core/theme'
 
+// Fuera del texto editable: sin menú contextual (mantener pulsado) ni arrastre nativo del navegador
+const isEditable = (t: EventTarget | null) =>
+  t instanceof HTMLElement && !!t.closest('input, textarea, [contenteditable="true"]')
+document.addEventListener('contextmenu', (e) => {
+  if (!isEditable(e.target)) e.preventDefault()
+})
+document.addEventListener('dragstart', (e) => {
+  if (!isEditable(e.target)) e.preventDefault()
+})
+
 requestPersistentStorage()
 applyTheme(getTheme())
 

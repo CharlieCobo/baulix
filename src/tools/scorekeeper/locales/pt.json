@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "Placar",
+    "description": "Marque os pontos de jogos por rodadas ou o nível de cada jogador, com objetivo, vencedor e revanche.",
+    "tags": [
+      "Mesa",
+      "2+ jogadores"
+    ]
+  },
+  "list": {
+    "empty": "Ainda não há partidas. Crie uma para começar a marcar.",
+    "new": "Nova partida",
+    "finished": "Terminada",
+    "rounds_one": "{{count}} rodada",
+    "rounds_other": "{{count}} rodadas",
+    "levelsMode": "Níveis",
+    "delete": "Apagar",
+    "deleteNamed": "Apagar partida de {{names}}",
+    "cancel": "Cancelar",
+    "updated": "Editada {{date}}"
+  },
+  "create": {
+    "title": "Nova partida",
+    "presets": "Tipo de partida",
+    "preset": {
+      "reach500": {
+        "name": "Chegar a 500",
+        "hint": "Pontos por rodada: vence o primeiro que chega ao objetivo."
+      },
+      "lowestTo100": {
+        "name": "Limite de 100",
+        "hint": "Pontos por rodada: quando alguém chega ao limite, acaba e vence quem tem menos."
+      },
+      "free": {
+        "name": "Rodadas livres",
+        "hint": "Marque rodadas sem objetivo; terminem quando quiserem."
+      },
+      "level10": {
+        "name": "Níveis",
+        "hint": "Nível + bônus de equipamento = força. Vence quem chega ao nível máximo."
+      }
+    },
+    "players": "Jogadores",
+    "player": "Jogador {{n}}",
+    "addPlayer": "Adicionar jogador",
+    "removePlayer": "Remover {{name}}",
+    "target": "Objetivo",
+    "targetHint": "Vazio: sem objetivo",
+    "maxLevel": "Nível máximo",
+    "rule": "Quem vence",
+    "rules": {
+      "highest": "Quem tem mais",
+      "lowest": "Quem tem menos"
+    },
+    "start": "Começar",
+    "cancel": "Cancelar"
+  },
+  "game": {
+    "back": "Partidas",
+    "addRound": "Adicionar rodada",
+    "saveRound": "Salvar rodada",
+    "editRound": "Editar rodada {{n}}",
+    "newRound": "Rodada {{n}}",
+    "deleteRound": "Apagar rodada",
+    "undo": "Desfazer última rodada",
+    "cancel": "Cancelar",
+    "total": "Total",
+    "round": "R{{n}}",
+    "toTarget": "Faltam {{n}}",
+    "targetHigh": "Vence quem chegar a {{target}}",
+    "targetLow": "Acaba ao chegar a {{target}} · vence quem tem menos",
+    "free": "Sem objetivo",
+    "maxLevel": "Vence quem chegar ao nível {{n}}",
+    "winner": "{{name}} venceu!",
+    "tie": "Empate: {{names}}!",
+    "rematch": "Revanche",
+    "place": "{{n}}º",
+    "sign": "Trocar sinal de {{name}}",
+    "points": "Pontos de {{name}}",
+    "noRounds": "Ainda não há rodadas. Quando a primeira acabar, marque os pontos.",
+    "level": "Nível",
+    "gear": "Bônus",
+    "strength": "Força",
+    "less": "Tirar {{what}} de {{name}}",
+    "more": "Somar {{what}} a {{name}}",
+    "rollD6": "Rolar d6",
+    "rolled": "🎲 {{n}}",
+    "awake": "A tela fica ligada durante a partida"
+  }
+}

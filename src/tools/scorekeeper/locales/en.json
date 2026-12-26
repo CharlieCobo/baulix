@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "Score Tracker",
+    "description": "Keep score in round-based games or track each player's level, with a target, a winner and a rematch.",
+    "tags": [
+      "Tabletop",
+      "2+ players"
+    ]
+  },
+  "list": {
+    "empty": "No games yet. Create one to start keeping score.",
+    "new": "New game",
+    "finished": "Finished",
+    "rounds_one": "{{count}} round",
+    "rounds_other": "{{count}} rounds",
+    "levelsMode": "Levels",
+    "delete": "Delete",
+    "deleteNamed": "Delete game of {{names}}",
+    "cancel": "Cancel",
+    "updated": "Edited {{date}}"
+  },
+  "create": {
+    "title": "New game",
+    "presets": "Game type",
+    "preset": {
+      "reach500": {
+        "name": "Reach 500",
+        "hint": "Points per round: the first to reach the target wins."
+      },
+      "lowestTo100": {
+        "name": "Limit of 100",
+        "hint": "Points per round: when someone hits the limit the game ends and the lowest score wins."
+      },
+      "free": {
+        "name": "Free rounds",
+        "hint": "Log rounds with no target; stop whenever you like."
+      },
+      "level10": {
+        "name": "Levels",
+        "hint": "Level + gear bonus = strength. The first to reach the max level wins."
+      }
+    },
+    "players": "Players",
+    "player": "Player {{n}}",
+    "addPlayer": "Add player",
+    "removePlayer": "Remove {{name}}",
+    "target": "Target",
+    "targetHint": "Empty: no target",
+    "maxLevel": "Max level",
+    "rule": "Who wins",
+    "rules": {
+      "highest": "Highest score",
+      "lowest": "Lowest score"
+    },
+    "start": "Start",
+    "cancel": "Cancel"
+  },
+  "game": {
+    "back": "Games",
+    "addRound": "Add round",
+    "saveRound": "Save round",
+    "editRound": "Edit round {{n}}",
+    "newRound": "Round {{n}}",
+    "deleteRound": "Delete round",
+    "undo": "Undo last round",
+    "cancel": "Cancel",
+    "total": "Total",
+    "round": "R{{n}}",
+    "toTarget": "{{n}} to go",
+    "targetHigh": "First to {{target}} wins",
+    "targetLow": "Ends at {{target}} · lowest wins",
+    "free": "No target",
+    "maxLevel": "First to level {{n}} wins",
+    "winner": "{{name}} wins!",
+    "tie": "It's a tie: {{names}}!",
+    "rematch": "Rematch",
+    "place": "#{{n}}",
+    "sign": "Toggle sign for {{name}}",
+    "points": "Points for {{name}}",
+    "noRounds": "No rounds yet. When the first one ends, enter the points.",
+    "level": "Level",
+    "gear": "Gear",
+    "strength": "Strength",
+    "less": "Subtract {{what}} from {{name}}",
+    "more": "Add {{what}} to {{name}}",
+    "rollD6": "Roll d6",
+    "rolled": "🎲 {{n}}",
+    "awake": "The screen stays on during the game"
+  }
+}

@@ -35,7 +35,7 @@ export function Home() {
   const filtering = applied.trim() !== ''
 
   return (
-    <Shell>
+    <Shell size="home">
       {/* Cabecera fija: el buscador queda a mano aunque se haga scroll */}
       <div className={styles.top}>
         <header className={styles.header}>
@@ -49,15 +49,18 @@ export function Home() {
           </div>
         </header>
 
-        <div className={styles.tabs} role="tablist" aria-label={t('home.tabs.label')}>
-          {(['games', 'tools'] as const).map((s) => (
-            <button key={s} role="tab" aria-selected={section === s} onClick={() => setSection(s)}>
-              {t(`home.tabs.${s}`)}
-            </button>
-          ))}
+        <div className={styles.bar}>
+          <div className={styles.tabs} role="tablist" aria-label={t('home.tabs.label')}>
+            {(['games', 'tools'] as const).map((s) => (
+              <button key={s} role="tab" aria-selected={section === s} onClick={() => setSection(s)}>
+                {t(`home.tabs.${s}`)}
+              </button>
+            ))}
+          </div>
+          <div className={styles.search}>
+            <SearchInput value={query} onChange={setQuery} pending={pending} />
+          </div>
         </div>
-
-        <SearchInput value={query} onChange={setQuery} pending={pending} />
       </div>
 
       {visible.length > 0 ? (

@@ -254,3 +254,10 @@
   font-weight: 700;
   animation: pop 0.4s ease-out;
 }
+
+/* Tablet y escritorio: tablero más grande si cabe en altura */
+@media (min-width: 700px) {
+  .board {
+    max-width: min(520px, max(384px, calc(100dvh - 450px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
+  }
+}

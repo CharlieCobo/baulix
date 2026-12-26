@@ -47,5 +47,14 @@
   "board": {
     "label": "Game board"
   },
-  "levelUp": "Level {{level}}!"
+  "levelUp": "Level {{level}}!",
+  "keys": {
+    "move": "move",
+    "rotate": "rotate",
+    "rotateCcw": "reverse",
+    "soft": "down",
+    "hard": "drop",
+    "pause": "pause",
+    "space": "Space"
+  }
 }

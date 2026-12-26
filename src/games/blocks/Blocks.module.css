@@ -247,3 +247,35 @@
     transform: translateY(-16px);
   }
 }
+
+/* Atajos de teclado: solo se ven en ordenador */
+.keys {
+  display: none;
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.keys kbd {
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--cell);
+  border-radius: 4px;
+  padding: 0 5px;
+}
+
+/* Con ratón y teclado (ordenador) sobra el mando táctil: el tablero gana ese espacio */
+@media (hover: hover) and (pointer: fine) {
+  .game {
+    --dpad: 0px;
+    --chrome: calc(170px + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  }
+  .controls {
+    display: none;
+  }
+  .keys {
+    display: block;
+  }
+}

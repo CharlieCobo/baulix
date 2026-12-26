@@ -136,6 +136,32 @@ body {
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
   transition: background-color 0.25s, color 0.25s;
+  /* Sensación de app, no de página: sin selección de texto ni menú de mantener pulsado */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Donde sí se escribe o se copia, la selección vuelve */
+input,
+textarea,
+[contenteditable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Sin zoom por doble toque en controles */
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* Nada de arrastrar imágenes ni SVG como si fueran archivos */
+img,
+svg {
+  -webkit-user-drag: none;
 }
 
 #root {

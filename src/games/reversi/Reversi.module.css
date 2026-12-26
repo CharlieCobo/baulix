@@ -338,3 +338,9 @@
     opacity: 0;
   }
 }
+
+@media (min-width: 700px) {
+  .board {
+    width: min(100%, calc(100dvh - 340px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 600px);
+  }
+}

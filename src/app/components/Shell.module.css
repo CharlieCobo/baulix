@@ -1,8 +1,44 @@
 .shell {
+  /* Margen lateral; las cabeceras fijas lo usan para ocupar todo el ancho */
+  --shell-pad: 18px;
   width: 100%;
   max-width: 420px;
-  padding: calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 28px);
+  padding: calc(env(safe-area-inset-top) + 20px) var(--shell-pad) calc(env(safe-area-inset-bottom) + 28px);
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+/* Tablet */
+@media (min-width: 700px) {
+  .shell {
+    --shell-pad: 28px;
+    padding-top: calc(env(safe-area-inset-top) + 28px);
+    gap: 22px;
+  }
+  .home {
+    max-width: 820px;
+  }
+  .tool {
+    max-width: 760px;
+  }
+  .game {
+    max-width: 620px;
+  }
+}
+
+/* Escritorio */
+@media (min-width: 1100px) {
+  .shell {
+    --shell-pad: 40px;
+  }
+  .home {
+    max-width: 1200px;
+  }
+  .tool {
+    max-width: 1000px;
+  }
+  .game {
+    max-width: 700px;
+  }
 }

@@ -39,3 +39,21 @@
     opacity: 0;
   }
 }
+
+/* En pantallas grandes, en la esquina en lugar de en medio */
+@media (min-width: 700px) {
+  .toast {
+    left: auto;
+    right: 24px;
+    bottom: calc(env(safe-area-inset-bottom) + 24px);
+    transform: none;
+    width: 388px;
+    animation-name: riseCorner;
+  }
+}
+@keyframes riseCorner {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}

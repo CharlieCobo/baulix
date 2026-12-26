@@ -12,14 +12,14 @@ import styles from './GamePage.module.css'
 export function GamePage({ kind }: { kind: 'game' | 'tool' }) {
   const { id } = useParams()
   const module = kind === 'game' ? findGame(id) : findTool(id)
-  return module ? <GameView module={module} backTo={kind === 'tool' ? '/?seccion=herramientas' : '/'} /> : <NotFound />
+  return module ? <GameView module={module} kind={kind} backTo={kind === 'tool' ? '/?seccion=herramientas' : '/'} /> : <NotFound />
 }
 
-function GameView({ module: { id, Component }, backTo }: { module: Game | Tool; backTo: string }) {
+function GameView({ module: { id, Component }, kind, backTo }: { module: Game | Tool; kind: 'game' | 'tool'; backTo: string }) {
   const { t } = useTranslation(['common', id])
 
   return (
-    <Shell>
+    <Shell size={kind}>
       <div className={styles.top}>
         <Link to={backTo} className={styles.back} aria-label={t('game.back')}>
           ←

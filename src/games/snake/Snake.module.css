@@ -172,3 +172,13 @@
     opacity: 0;
   }
 }
+
+/* Con ratón y teclado (ordenador) sobra el D-pad: el tablero gana ese espacio */
+@media (hover: hover) and (pointer: fine) {
+  .game {
+    --dpad: 0px;
+  }
+  .controls {
+    display: none;
+  }
+}

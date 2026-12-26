@@ -6,8 +6,8 @@
   flex-direction: column;
   gap: 14px;
   /* Ocupa todo el ancho del Shell y tapa lo que pasa por debajo */
-  margin: calc(-1 * (env(safe-area-inset-top) + 20px)) -18px 0;
-  padding: calc(env(safe-area-inset-top) + 20px) 18px 12px;
+  margin: calc(-1 * (env(safe-area-inset-top) + 20px)) calc(-1 * var(--shell-pad)) 0;
+  padding: calc(env(safe-area-inset-top) + 20px) var(--shell-pad) 12px;
   background: var(--bg);
 }
 /* Degradado bajo la cabecera para que las tarjetas no se corten en seco */
@@ -145,4 +145,53 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Tablet: tarjetas en cuadrícula; pestañas y buscador en una fila */
+@media (min-width: 700px) {
+  .top {
+    margin-top: calc(-1 * (env(safe-area-inset-top) + 28px));
+    padding-top: calc(env(safe-area-inset-top) + 28px);
+  }
+  .bar {
+    flex-direction: row;
+    align-items: center;
+  }
+  .bar .tabs {
+    flex: 0 0 300px;
+  }
+  .search {
+    flex: 1;
+    min-width: 0;
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .list > li {
+    display: flex;
+  }
+  .card {
+    flex: 1;
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .header h1 {
+    font-size: 36px;
+  }
+}
+
+/* Escritorio: tres columnas */
+@media (min-width: 1100px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
 }

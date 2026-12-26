@@ -602,3 +602,33 @@
     opacity: 0;
   }
 }
+
+/* Tablet y escritorio: personajes en cuadrícula */
+@media (min-width: 700px) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .tool > .row:first-child,
+  .panel {
+    max-width: 560px;
+  }
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* Escritorio: la hoja en dos columnas, sin partir secciones */
+@media (min-width: 1000px) {
+  .sections {
+    display: block;
+    columns: 2;
+    column-gap: 16px;
+  }
+  .sections > .section {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+}
